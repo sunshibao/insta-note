@@ -1,0 +1,325 @@
+/* Mac 风格设计 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  width: 800px;
+  height: 600px;
+  overflow: hidden;
+  background: #f5f5f7;
+  color: #1d1d1f;
+}
+
+.container {
+  display: flex;
+  height: 100%;
+  background: #ffffff;
+}
+
+/* 左侧边栏 */
+.sidebar {
+  width: 220px;
+  background: #f5f5f7;
+  border-right: 1px solid #e5e5e7;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-header {
+  padding: 14px 24px 16px;
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid #e5e5e7;
+  background: #fafafa;
+}
+
+.spacer {
+  flex: 1;
+}
+
+/* Mac 风格按钮 */
+.mac-button {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 6px;
+  background: #ffffff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  color: #1d1d1f;
+}
+
+.mac-button:hover {
+  background: #f0f0f0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  transform: translateY(-1px);
+}
+
+.mac-button:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.mac-button.primary {
+  background: #007AFF;
+  color: white;
+}
+
+.mac-button.primary:hover {
+  background: #0051D5;
+}
+
+.mac-button.danger {
+  background: #ffffff;
+  color: #FF3B30;
+}
+
+.mac-button.danger:hover {
+  background: #FFE5E5;
+}
+
+.mac-button.disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.mac-button.active {
+  background: #007AFF;
+  color: white;
+}
+
+/* 笔记列表 */
+.note-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.note-item {
+  padding: 10px 12px;
+  margin-bottom: 4px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  background: transparent;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #1d1d1f;
+  font-weight: 500;
+}
+
+.note-item:hover {
+  background: #e8e8ea;
+}
+
+.note-item.active {
+  background: #007AFF;
+  color: white;
+  box-shadow: 0 2px 8px rgba(0, 122, 255, 0.3);
+}
+
+.note-item-title {
+  font-weight: 600;
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.note-item-preview {
+  font-size: 11px;
+  opacity: 0.7;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 右侧主内容区 */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+}
+
+.note-header {
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid #e5e5e7;
+  background: #fafafa;
+}
+
+.title-input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 22px;
+  font-weight: 700;
+  background: transparent;
+  color: #1d1d1f;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.title-input::placeholder {
+  color: #86868b;
+}
+
+.title-input.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* 编辑器容器 */
+.editor-container {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+#editor-wrapper {
+  height: 100%;
+  display: flex;
+}
+
+#editor-wrapper.integrated-mode {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+#editor-wrapper.integrated-mode .markdown-input {
+  width: 100%;
+  height: 100%;
+  padding: 24px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  margin: 0;
+  border: none;
+  background: #ffffff;
+  resize: none;
+  outline: none;
+  font-family: "SF Mono", Monaco, "Cascadia Code", "Roboto Mono", Consolas, "Courier New", monospace;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #1d1d1f;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+#editor-wrapper.integrated-mode .markdown-input::placeholder {
+  color: #86868b;
+}
+
+#editor-wrapper.integrated-mode .markdown-input.disabled {
+  background: #f5f5f7;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* 编辑模式 */
+#editor-wrapper.editor-mode .markdown-input {
+  flex: 1;
+}
+
+/* 预览模式 */
+#editor-wrapper.preview-mode .markdown-input {
+  display: none;
+}
+
+/* Markdown 预览 - 隐藏 */
+.markdown-preview {
+  display: none;
+}
+
+.markdown-preview h1,
+.markdown-preview h2,
+.markdown-preview h3,
+.markdown-preview h4,
+.markdown-preview h5,
+.markdown-preview h6 {
+  display: none;
+}
+
+.markdown-preview p {
+  display: none;
+}
+
+.markdown-preview code {
+  display: none;
+}
+
+.markdown-preview pre {
+  display: none;
+}
+
+.markdown-preview blockquote {
+  display: none;
+}
+
+.markdown-preview ul,
+.markdown-preview ol {
+  display: none;
+}
+
+.markdown-preview li {
+  display: none;
+}
+
+.markdown-preview a {
+  display: none;
+}
+
+.markdown-preview img {
+  display: none;
+}
+
+.markdown-preview table {
+  display: none;
+}
+
+.markdown-preview table th,
+.markdown-preview table td {
+  display: none;
+}
+
+.markdown-preview hr {
+  display: none;
+}
+
+/* 滚动条样式 - Mac 风格 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a1;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #86868b;
+  font-size: 14px;
+}

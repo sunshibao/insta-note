@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Markdown Notes</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- 左侧笔记列表 -->
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <button id="new-note" class="mac-button primary" title="New Note">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M7 1V13M1 7H13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button id="delete-note" class="mac-button danger" title="Delete Note">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M1 3.5H13M5.5 6V10.5M8.5 6V10.5M2.5 3.5L3.5 12C3.5 12.5 4 13 4.5 13H9.5C10 13 10.5 12.5 10.5 12L11.5 3.5M5 3.5V2C5 1.5 5.5 1 6 1H8C8.5 1 9 1.5 9 2V3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="spacer"></div>
+      </div>
+      <div class="note-list" id="note-list"></div>
+    </div>
+
+    <!-- 右侧编辑器 -->
+    <div class="main-content">
+      <div class="note-header">
+        <input type="text" id="note-title" class="title-input" placeholder="Untitled" />
+      </div>
+      <div class="editor-container">
+        <div id="editor-wrapper" class="integrated-mode">
+          <textarea id="markdown-editor" class="markdown-input" placeholder="Start writing..." spellcheck="false"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/marked.min.js"></script>
+  <script src="js/popup.js"></script>
+</body>
+</html>
